@@ -37,6 +37,7 @@
         <span class="quand">{{ page.quand }}</span>
         {{ page.signature }}
       </section>
+      {% if page.video %}<a class="avant-gout" href="{{ page.video }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500l15 8.500-15 8.500z" fill="currentColor"/></svg>{{ page.video_texte }}</a>{% endif %}
     </div>
   </main>
 
