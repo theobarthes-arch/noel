@@ -29,6 +29,7 @@
       <path d="M195 356C192 330 228 328 226 354C220 344 206 342 195 356Z" fill="#1C1430"/><circle cx="212" cy="328" r="10" fill="#1C1430"/><circle cx="222" cy="334" r="4" fill="#F2BC4B"/>
     </g>
     </svg>
+    {% if page.video %}<div class="ecran" id="ecran"><div class="cadre"><div id="lecteur"></div></div></div>{% endif %}
     <div class="sol">
       <section class="billet" aria-label="Bon cadeau">
         <strong>{{ page.cadeau }}<br>{{ page.type }}</strong>
@@ -37,7 +38,7 @@
         <span class="quand">{{ page.quand }}</span>
         {{ page.signature }}
       </section>
-      {% if page.video %}<a class="avant-gout" href="{{ page.video }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500l15 8.500-15 8.500z" fill="currentColor"/></svg>{{ page.video_texte }}</a>{% endif %}
+      {% if page.video %}<a class="avant-gout" id="avant-gout" data-video="{{ page.video }}" href="https://www.youtube.com/watch?v={{ page.video }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500l15 8.500-15 8.500z" fill="currentColor"/></svg><span>{{ page.video_texte }}</span></a>{% endif %}
     </div>
   </main>
 
@@ -65,11 +66,52 @@
       boite.appendChild(p);
     }
   }
+  /* La bande-annonce se joue sur la scène, puis laisse la place au cadeau.
+     Si le lecteur YouTube ne répond pas, le bouton reste un simple lien. */
+  var bouton = document.getElementById('avant-gout');
+  var lecteur = null, enLecture = false, enPanne = false;
+  function texte(t) { bouton.querySelector('span').textContent = t; }
+  function preparer() {
+    if (!bouton || window.YT) return;
+    var api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    api.onerror = function () { enPanne = true; };
+    document.head.appendChild(api);
+  }
+  function fermer(t) {
+    enLecture = false;
+    scene.classList.remove('film');
+    if (lecteur) { lecteur.destroy(); lecteur = null; }
+    texte(t);
+  }
+  function jouer() {
+    enLecture = true;
+    scene.classList.add('film');
+    texte('Revenir au cadeau');
+    window.scrollTo(0, 0);
+    lecteur = new YT.Player('lecteur', {
+      host: 'https://www.youtube-nocookie.com',
+      width: '100%', height: '100%', videoId: bouton.dataset.video,
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, hl: 'fr' },
+      events: {
+        onReady: function (e) { e.target.playVideo(); },
+        onStateChange: function (e) { if (e.data === 0) fermer('Revoir la vidéo'); },
+        onError: function () { enPanne = true; fermer('Voir la vidéo sur YouTube'); }
+      }
+    });
+  }
+  if (bouton) bouton.addEventListener('click', function (e) {
+    if (enPanne || !(window.YT && YT.Player)) return;
+    e.preventDefault();
+    if (enLecture) fermer('Revoir la vidéo'); else jouer();
+  });
+
   /* Toucher n'importe où sur le rideau l'ouvre aussi */
   document.getElementById('annonce').addEventListener('click', function () {
     if (scene.classList.contains('ouvert')) return;
     scene.classList.add('ouvert');
     if (!calme) petales();
+    preparer();
     setTimeout(function () { document.getElementById('titre').focus({ preventScroll: true }); }, calme ? 0 : 2400);
   });
 })();
