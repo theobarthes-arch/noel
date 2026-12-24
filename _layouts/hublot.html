@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#D5DAE8">
+<title>Joyeux Noël</title>
+<link rel="preload" href="{{ '/assets/fonts/red-hat-display-900.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/hublot.css' | relative_url }}">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="scene" id="scene">
+  <svg class="ciel" aria-hidden="true" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="hubCiel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D1546"/><stop offset="0.55" stop-color="#2B3A8F"/><stop offset="1" stop-color="#6D74C9"/></linearGradient>
+      <linearGradient id="hubAurore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FF0C8" stop-opacity="0"/><stop offset="0.55" stop-color="#5FF0C8" stop-opacity="0.55"/><stop offset="1" stop-color="#5FF0C8" stop-opacity="0"/></linearGradient>
+      <pattern id="hubSucre" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="16" height="16" fill="#FFFFFF"/><rect width="16" height="8" fill="#E5293E"/></pattern>
+    </defs>
+    <rect width="390" height="844" fill="url(#hubCiel)"/>
+    <path d="M0 215 C70 170 120 262 200 222 S330 170 390 214 L390 330 C320 292 270 350 195 322 S70 292 0 338Z" fill="url(#hubAurore)"/>
+    <g fill="#FFFFFF">
+      <circle cx="32" cy="38" r="1.6"/><circle cx="88" cy="22" r="1.1"/><circle cx="150" cy="48" r="1.4"/><circle cx="226" cy="26" r="1.8"/><circle cx="300" cy="52" r="1.2"/><circle cx="358" cy="30" r="1.7"/><circle cx="20" cy="150" r="1.3"/><circle cx="368" cy="140" r="1.4"/><circle cx="48" cy="246" r="1.6"/><circle cx="104" cy="262" r="2"/><circle cx="142" cy="300" r="1.4"/><circle cx="176" cy="254" r="1.3"/><circle cx="212" cy="286" r="1.8"/><circle cx="116" cy="340" r="1.3"/><circle cx="190" cy="352" r="1.5"/><circle cx="332" cy="262" r="1.5"/><circle cx="352" cy="330" r="1.8"/><circle cx="296" cy="372" r="1.2"/><circle cx="60" cy="350" r="1.2"/>
+      <path d="M150 268l2.6 8.4 8.4 2.6-8.4 2.6-2.6 8.4-2.6-8.4-8.4-2.6 8.4-2.6z"/>
+      <path d="M36 296l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    </g>
+    <g class="lune"><circle cx="256" cy="308" r="34" fill="#FFF3C9"/><circle cx="246" cy="300" r="6" fill="#F2DF9E"/><circle cx="266" cy="320" r="8" fill="#F2DF9E"/><circle cx="268" cy="296" r="3.5" fill="#F2DF9E"/></g>
+    <g fill="#A9B4F0"><rect y="486" width="390" height="60"/><ellipse cx="60" cy="470" rx="90" ry="34"/><ellipse cx="180" cy="462" rx="80" ry="30"/><ellipse cx="320" cy="468" rx="110" ry="36"/></g>
+    <path d="M390 500 L390 446 L150 410 L142 416 L150 424Z" fill="#C6CEE6"/><path d="M390 446L150 410 142 416 390 462Z" fill="#F2F5FC"/>
+    <path d="M142 417 C130 408 126 384 122 360 L138 360 C142 384 150 398 166 412Z" fill="url(#hubSucre)"/>
+    <g fill="#DDE3FF"><ellipse cx="20" cy="530" rx="90" ry="44"/><ellipse cx="130" cy="520" rx="86" ry="38"/><ellipse cx="250" cy="532" rx="100" ry="42"/><ellipse cx="372" cy="522" rx="80" ry="40"/><rect y="526" width="390" height="318"/></g>
+    <g fill="#FFFFFF"><ellipse cx="70" cy="606" rx="110" ry="40"/><ellipse cx="220" cy="600" rx="100" ry="36"/><ellipse cx="350" cy="610" rx="100" ry="42"/><rect y="604" width="390" height="240"/></g>
+  </svg>
+  <div class="neige" id="neige" aria-hidden="true"></div>
+
+  <main class="cadeau" id="cadeau">
+    <div class="voeux">
+      <h1 id="titre" tabindex="-1" style="outline: none">Joyeux Noël, {{ page.nom }}</h1>
+      <p>{{ page.phrase }}</p>
+    </div>
+    <section class="pass" aria-label="Bon cadeau">
+      <div class="pass-haut"><span>Carte d'embarquement</span><span>Vol de Noël</span></div>
+      <div class="pass-corps">
+        <div class="trajet"><span>Noël</span><svg aria-hidden="true" viewBox="0 0 150 26" fill="none"><path d="M2 13H54M96 13H148" stroke="#14205C" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M92 13c0-1.7-1.6-2.6-3.6-2.6h-6L74 1h-4l4.400 9.400h-6.200L65 6.500h-3L64 13l-2 6.500h3l3.200-3.900h6.200L70 25h4l8.400-9.400h6c2 0 3.600-.9 3.600-2.600z" fill="#E5293E"/></svg><span>{{ page.magasin }}</span></div>
+        <div class="bon"><span>Bon pour</span><strong>{{ page.montant }}</strong></div>
+        <dl class="details">
+          <div><dt>Passagère</dt><dd>{{ page.passagere }}</dd></div>
+          <div><dt>Offert par</dt><dd>{{ page.offert_par }}</dd></div>
+          <div><dt>Embarquement</dt><dd>{{ page.date_cadeau }}</dd></div>
+          <div><dt>Bagages</dt><dd>{{ page.bagages }}</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <div class="cabine" id="cabine">
+    <p class="cabine-texte">Bienvenue à bord,<br>{{ page.nom }}</p>
+    <svg class="hublot" id="hublot" aria-hidden="true" viewBox="45 200 300 400">
+      <defs><clipPath id="vitre"><rect x="77" y="232" width="236" height="336" rx="118"/></clipPath></defs>
+      <g clip-path="url(#vitre)">
+        <rect x="77" y="232" width="236" height="336" fill="transparent"/>
+        <g class="volet">
+          <rect x="77" y="232" width="236" height="336" fill="#F7F8FC"/>
+          <path d="M77 312H313M77 352H313M77 392H313M77 432H313M77 472H313" stroke="#DDE1EE" stroke-width="2"/>
+          <rect x="155" y="514" width="80" height="14" rx="7" fill="#C3CADF"/><rect x="155" y="512" width="80" height="12" rx="6" fill="#E5293E"/>
+        </g>
+      </g>
+      <path fill-rule="evenodd" fill="#D5DAE8" d="M-700 -700H1090V1500H-700Z M195 232A118 118 0 0 0 77 350V450A118 118 0 0 0 313 450V350A118 118 0 0 0 195 232Z"/>
+      <rect x="45" y="200" width="300" height="400" rx="150" fill="none" stroke="#BFC6DA" stroke-width="2"/>
+      <rect x="63" y="218" width="264" height="364" rx="132" fill="none" stroke="#F7F8FC" stroke-width="28"/>
+      <rect x="77" y="232" width="236" height="336" rx="118" fill="none" stroke="#AEB7D1" stroke-width="3"/>
+    </svg>
+    <div class="cabine-bas">
+      <p>Il y a une surprise derrière.</p>
+      <button type="button" id="ouvrir">Relève le volet</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var scene = document.getElementById('scene');
+  var cabine = document.getElementById('cabine');
+  var neige = document.getElementById('neige');
+  var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var depart = null;
+
+  function neiger() {
+    for (var i = 0; i < 34; i++) {
+      var f = document.createElement('i');
+      var t = 3 + Math.random() * 5;
+      var d = 9 + Math.random() * 9;
+      f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + t + 'px;height:' + t + 'px;opacity:' + (0.45 + Math.random() * 0.5) +
+        ';--derive:' + (Math.random() * 60 - 30) + 'px;animation-duration:' + d + 's;animation-delay:' + (-Math.random() * d) + 's';
+      neige.appendChild(f);
+    }
+  }
+  function ouvrir() {
+    if (scene.classList.contains('ouvert')) return;
+    scene.classList.add('ouvert');
+    document.querySelector('meta[name="theme-color"]').content = '#0D1546';
+    if (!calme) neiger();
+    setTimeout(function () { document.getElementById('titre').focus({ preventScroll: true }); }, calme ? 0 : 2600);
+  }
+  document.getElementById('ouvrir').addEventListener('click', ouvrir);
+  document.getElementById('hublot').addEventListener('click', ouvrir);
+  /* Glisser vers le haut ouvre aussi le volet */
+  cabine.addEventListener('touchstart', function (e) { depart = e.touches[0].clientY; }, { passive: true });
+  cabine.addEventListener('touchmove', function (e) { if (depart !== null && depart - e.touches[0].clientY > 40) ouvrir(); }, { passive: true });
+})();
+</script>
+</body>
+</html>

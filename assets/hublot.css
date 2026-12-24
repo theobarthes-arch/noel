@@ -1,0 +1,71 @@
+@font-face { font-family: "Red Hat Display"; font-weight: 500; font-display: swap; src: url(fonts/red-hat-display-500.woff2) format("woff2"); }
+@font-face { font-family: "Red Hat Display"; font-weight: 700; font-display: swap; src: url(fonts/red-hat-display-700.woff2) format("woff2"); }
+@font-face { font-family: "Red Hat Display"; font-weight: 900; font-display: swap; src: url(fonts/red-hat-display-900.woff2) format("woff2"); }
+
+:root { --nuit: #14205C; --rouge: #E5293E; --cabine: #D5DAE8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--nuit); }
+body { font-family: "Red Hat Display", system-ui, sans-serif; color: #FFF; -webkit-text-size-adjust: 100%; }
+h1, p, dl, dd { margin: 0; }
+
+.scene { position: relative; max-width: 480px; min-height: 100vh; min-height: 100svh; margin: 0 auto; overflow: hidden; display: flex; }
+.ciel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Le cadeau */
+.cadeau {
+  position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+  padding: clamp(24px, 5.2vh, 56px) 22px calc(24px + env(safe-area-inset-bottom));
+}
+.voeux { display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.voeux h1 { font-size: clamp(40px, 12.8vw, 56px); line-height: 1; font-weight: 900; letter-spacing: -0.02em; text-wrap: balance; }
+.voeux p { font-size: 18px; line-height: 1.4; font-weight: 700; }
+.pass { width: 100%; max-width: 400px; margin: 0 auto; border-radius: 18px; background: var(--rouge); box-shadow: 0 18px 40px #14205C55; overflow: hidden; }
+.pass-haut { display: flex; justify-content: space-between; gap: 12px; padding: 13px 20px; font-size: 14px; font-weight: 700; }
+.pass-corps { background: #FFF; color: var(--nuit); padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 14px; }
+.trajet { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 25px; font-weight: 900; }
+.trajet svg { flex: 0 1 150px; min-width: 0; height: 26px; }
+.bon { display: flex; align-items: baseline; justify-content: space-between; border-top: 2px dashed #B9C1E6; padding-top: 12px; font-size: 19px; font-weight: 700; }
+.bon strong { font-size: clamp(56px, 17.4vw, 72px); line-height: 1; font-weight: 900; letter-spacing: -0.04em; color: var(--rouge); white-space: nowrap; }
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-top: 2px dashed #B9C1E6; padding-top: 14px; }
+.details dt { font-size: 13px; font-weight: 500; }
+.details dd { font-size: 16px; font-weight: 700; }
+
+/* La cabine, posée devant */
+.cabine { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; gap: clamp(14px, 3vh, 34px); padding: clamp(24px, 5.6vh, 60px) 24px calc(clamp(20px, 4.5vh, 48px) + env(safe-area-inset-bottom)); color: var(--nuit); text-align: center; }
+.js .cabine { display: flex; }
+.cabine-texte, .cabine-bas { position: relative; z-index: 1; }
+.cabine-texte { font-size: clamp(27px, 8.2vw, 36px); line-height: 1.08; font-weight: 900; letter-spacing: -0.01em; }
+.hublot { flex: 1 1 0; min-height: 0; width: 100%; overflow: visible; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.volet { transform: translateY(-72px); }
+.cabine-bas { display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 17px; font-weight: 700; }
+.cabine-bas button { min-height: 56px; padding: 0 30px; border: 0; border-radius: 28px; background: var(--rouge); color: #FFF; font: 900 19px "Red Hat Display", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
+.cabine-bas button:focus-visible { outline: 3px solid var(--nuit); outline-offset: 3px; }
+
+/* Ouverture : le volet monte, on passe à travers le hublot, le cadeau arrive */
+.js .cadeau { opacity: 0; visibility: hidden; transform: translateY(40px); }
+.js .volet { transition: transform 1.1s cubic-bezier(.6, 0, .2, 1); }
+.js .hublot { transition: transform 1.5s cubic-bezier(.6, 0, .3, 1) 1.3s; }
+.js .cabine-texte, .js .cabine-bas { transition: opacity .3s linear 1.1s; }
+.js .cabine { transition: opacity .5s linear 2.2s, visibility 0s linear 2.7s; }
+.ouvert .volet { transform: translateY(-340px); }
+.ouvert .hublot { transform: scale(3.6); }
+.ouvert .cabine-texte, .ouvert .cabine-bas { opacity: 0; }
+.ouvert .cabine { opacity: 0; visibility: hidden; pointer-events: none; }
+.ouvert .cadeau { opacity: 1; visibility: visible; transform: none; transition: opacity .6s ease 2.4s, transform .9s cubic-bezier(.2, .8, .2, 1) 2.4s, visibility 0s linear 2.4s; }
+
+/* Petits écrans */
+@media (max-width: 380px) { .details { gap: 10px 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } .details dd { font-size: 15px; } }
+@media (max-height: 610px) { .lune { transition: opacity .5s linear 2s; } .ouvert .lune { opacity: 0; } }
+
+/* Neige */
+.neige { position: absolute; inset: 0; pointer-events: none; }
+.neige i { position: absolute; top: -12px; border-radius: 50%; background: #FFF; animation: tombe linear infinite; }
+@keyframes tombe { to { transform: translate3d(var(--derive), calc(100vh + 40px), 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *, .ouvert .cadeau { transition: none !important; }
+  .neige { display: none; }
+}
+
+.simple { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 24px; text-align: center; font-size: 18px; line-height: 1.45; font-weight: 700; }
+.simple h1 { font-size: 46px; font-weight: 900; }

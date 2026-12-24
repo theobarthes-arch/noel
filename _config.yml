@@ -1,0 +1,14 @@
+# Réglages du site. baseurl = le nom du dépôt GitHub.
+title: Joyeux Noël
+lang: fr
+baseurl: "/noel"
+
+# Un cadeau = un fichier dans _cadeaux. Son nom donne l'adresse à écrire dans le tag :
+# _cadeaux/1.md  ->  /noel/p/1/
+collections:
+  cadeaux:
+    output: true
+    permalink: /p/:name/
+
+exclude:
+  - README.md
