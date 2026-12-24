@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#7F0B1F">
 <title>Joyeux Noël</title>
 <link rel="preload" href="{{ '/assets/fonts/abril-fatface-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/rideau.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/rideau.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -29,7 +29,6 @@
       <path d="M195 356C192 330 228 328 226 354C220 344 206 342 195 356Z" fill="#1C1430"/><circle cx="212" cy="328" r="10" fill="#1C1430"/><circle cx="222" cy="334" r="4" fill="#F2BC4B"/>
     </g>
     </svg>
-    {% if page.video %}<div class="ecran" id="ecran"><div class="cadre"><div id="lecteur"></div></div></div>{% endif %}
     <div class="sol">
       <section class="billet" aria-label="Bon cadeau">
         <strong>{{ page.cadeau }}<br>{{ page.type }}</strong>
@@ -38,7 +37,28 @@
         <span class="quand">{{ page.quand }}</span>
         {{ page.signature }}
       </section>
-      {% if page.video %}<a class="avant-gout" id="avant-gout" data-video="{{ page.video }}" href="https://www.youtube.com/watch?v={{ page.video }}"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500l15 8.500-15 8.500z" fill="currentColor"/></svg><span>{{ page.video_texte }}</span></a>{% endif %}
+      {% if page.video %}<a class="avant-gout" href="{{ page.video }}">
+        <svg class="apercu" viewBox="0 0 104 68" aria-hidden="true">
+          <rect width="104" height="68" fill="#1D5163"/>
+          <svg x="0" y="0" width="104" height="68" viewBox="0 252 390 300" preserveAspectRatio="xMidYMax slice">
+            <circle cx="205" cy="392" r="138" fill="#FBE6B2"/>
+            <path d="M-80 560V440L0 470 58 418 96 452 150 396 214 462 268 410 322 456 390 402 470 450V560Z" fill="#3E8E8A"/>
+            <g>
+      <path d="M205 392C160 372 118 372 84 404C54 432 34 430 18 408C30 452 66 462 100 432C130 406 166 402 204 414Z" fill="#FF8FA3"/>
+      <path d="M214 392C256 356 262 316 300 300C332 288 352 302 352 326C368 288 336 264 296 276C250 290 246 340 208 374Z" fill="#FF8FA3"/>
+      <path d="M196 384C200 374 220 374 224 384L222 424C240 470 262 512 270 552C230 566 186 566 150 552C166 512 186 470 198 424Z" fill="#E23B57"/>
+      <path d="M197 420H223L225 434H195Z" fill="#F2BC4B"/>
+      <path d="M210 434C206 480 200 520 196 560M214 434C222 480 232 520 238 558" stroke="#B3203C" stroke-width="3" fill="none"/>
+      <path d="M205 366H215V384H205Z" fill="#F6D3BE"/><ellipse cx="210" cy="354" rx="14" ry="17" fill="#F6D3BE"/>
+      <path d="M195 356C192 330 228 328 226 354C220 344 206 342 195 356Z" fill="#1C1430"/><circle cx="212" cy="328" r="10" fill="#1C1430"/><circle cx="222" cy="334" r="4" fill="#F2BC4B"/>
+    </g>
+          </svg>
+          <circle class="halo" cx="52" cy="34" r="17" fill="#FFF"/>
+          <circle cx="52" cy="34" r="17" fill="#FFF"/>
+          <path d="M47 25.500L61 34 47 42.500Z" fill="#C4142F"/>
+        </svg>
+        <span class="avant-gout-texte"><strong>{{ page.video_texte }}</strong><span>{{ page.video_detail }}</span></span>
+      </a>{% endif %}
     </div>
   </main>
 
@@ -66,52 +86,11 @@
       boite.appendChild(p);
     }
   }
-  /* La bande-annonce se joue sur la scène, puis laisse la place au cadeau.
-     Si le lecteur YouTube ne répond pas, le bouton reste un simple lien. */
-  var bouton = document.getElementById('avant-gout');
-  var lecteur = null, enLecture = false, enPanne = false;
-  function texte(t) { bouton.querySelector('span').textContent = t; }
-  function preparer() {
-    if (!bouton || window.YT) return;
-    var api = document.createElement('script');
-    api.src = 'https://www.youtube.com/iframe_api';
-    api.onerror = function () { enPanne = true; };
-    document.head.appendChild(api);
-  }
-  function fermer(t) {
-    enLecture = false;
-    scene.classList.remove('film');
-    if (lecteur) { lecteur.destroy(); lecteur = null; }
-    texte(t);
-  }
-  function jouer() {
-    enLecture = true;
-    scene.classList.add('film');
-    texte('Revenir au cadeau');
-    window.scrollTo(0, 0);
-    lecteur = new YT.Player('lecteur', {
-      host: 'https://www.youtube-nocookie.com',
-      width: '100%', height: '100%', videoId: bouton.dataset.video,
-      playerVars: { autoplay: 1, playsinline: 1, rel: 0, hl: 'fr' },
-      events: {
-        onReady: function (e) { e.target.playVideo(); },
-        onStateChange: function (e) { if (e.data === 0) fermer('Revoir la vidéo'); },
-        onError: function () { enPanne = true; fermer('Voir la vidéo sur YouTube'); }
-      }
-    });
-  }
-  if (bouton) bouton.addEventListener('click', function (e) {
-    if (enPanne || !(window.YT && YT.Player)) return;
-    e.preventDefault();
-    if (enLecture) fermer('Revoir la vidéo'); else jouer();
-  });
-
   /* Toucher n'importe où sur le rideau l'ouvre aussi */
   document.getElementById('annonce').addEventListener('click', function () {
     if (scene.classList.contains('ouvert')) return;
     scene.classList.add('ouvert');
     if (!calme) petales();
-    preparer();
     setTimeout(function () { document.getElementById('titre').focus({ preventScroll: true }); }, calme ? 0 : 2400);
   });
 })();
